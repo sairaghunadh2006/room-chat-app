@@ -1,0 +1,27 @@
+{
+  "reactions": ["❤️", "😂", "😮", "😢", "🙏", "👍"],
+  "maxText": 1000,
+  "editWindowMs": 900000,
+  "mediaLimits": {
+    "image": 10485760,
+    "video": 26214400,
+    "audio": 15728640,
+    "file": 26214400,
+    "sticker": 2097152
+  },
+  "documentExtensions": [
+    "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf",
+    "txt", "md", "csv", "json", "xml",
+    "zip", "rar", "7z", "tar", "gz",
+    "epub", "key", "pages", "numbers"
+  ],
+  "maxVoiceSeconds": 120,
+  "poll": { "maxQuestion": 200, "maxOption": 100, "minOptions": 2, "maxOptions": 12 },
+  "event": { "maxTitle": 100, "maxDescription": 500, "maxLocation": 200 },
+  "contact": { "maxName": 60, "maxHandle": 60 },
+  "lifetimes": {
+    "1h": 3600000,
+    "24h": 86400000,
+    "persistent": null
+  }
+}

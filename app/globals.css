@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* `dark:` follows the .dark class on <html> (set by the theme toggle), not only the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand */
+  --color-ink: #0b1f1c;
+  --color-pine: #0f3d36;
+  --color-pine-light: #175a50;
+  --color-mint: #25d366;
+  --color-mint-dark: #1da851;
+  --color-seen: #53bdeb;
+
+  /* Semantic tokens: light values here, dark values in .dark below. */
+  --color-surface: #ffffff; /* panels, cards */
+  --color-surface-2: #f0f2f5; /* inputs, composer bar */
+  --color-surface-3: #e9edef; /* hover */
+  --color-fg: #111b21;
+  --color-muted: #667781;
+  --color-line: #e9edef;
+  --color-header: #0f3d36;
+  --color-wall: #efeae2;
+  --color-bubble-in: #ffffff;
+  --color-bubble-out: #d9fdd3;
+  --color-quote: rgba(11, 20, 26, 0.05);
+  --color-pill: #ffffff;
+  --color-system: #e1f3fb;
+  --color-popover: #ffffff;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-surface: #111b21;
+  --color-surface-2: #202c33;
+  --color-surface-3: #2a3942;
+  --color-fg: #e9edef;
+  --color-muted: #8696a0;
+  --color-line: #222d34;
+  --color-header: #202c33;
+  --color-wall: #0b141a;
+  --color-bubble-in: #202c33;
+  --color-bubble-out: #005c4b;
+  --color-quote: rgba(255, 255, 255, 0.07);
+  --color-pill: #182229;
+  --color-system: #182229;
+  --color-popover: #233138;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink text-fg antialiased;
+}
+
+/* Chat wallpaper: soft dotted texture over a warm (or night) base. */
+.chat-wall {
+  --dot: rgba(15, 61, 54, 0.07);
+  background-color: var(--color-wall);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px), radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px, 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+.dark .chat-wall {
+  --dot: rgba(255, 255, 255, 0.035);
+}
+
+/* Landing backdrop (always dark, it's the brand look). */
+.landing-bg {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(37, 211, 102, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, rgba(14, 165, 233, 0.14), transparent 60%),
+    var(--color-ink);
+}
+
+/* Bubble tails, WhatsApp style. */
+.bubble-tail-out::after,
+.bubble-tail-in::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 12px;
+}
+.bubble-tail-out::after {
+  right: -8px;
+  background: var(--color-bubble-out);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.bubble-tail-in::after {
+  left: -8px;
+  background: var(--color-bubble-in);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 130, 140, 0.35) transparent;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-pop-in {
+  animation: pop-in 160ms ease-out;
+}
+
+/* Typing dots. */
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+.typing-dot {
+  animation: typing-dot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Flash when jumping to a quoted message. */
+@keyframes flash {
+  0%,
+  40% {
+    box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.75);
+  }
+  100% {
+    box-shadow: 0 0 0 3px rgba(37, 211, 102, 0);
+  }
+}
+.flash {
+  animation: flash 1.4s ease-out;
+}
+
+/* Blinking red dot while a voice message is recording. */
+@keyframes rec-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+.rec-blink {
+  animation: rec-blink 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in,
+  .typing-dot,
+  .flash,
+  .rec-blink {
+    animation: none;
+  }
+}

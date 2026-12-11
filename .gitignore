@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*
+
+# Old on-disk room data from earlier versions (the server is memory-only now)
+/.data/
